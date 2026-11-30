@@ -236,6 +236,22 @@ flutter test                   # 53 теста
 source ../env.sh
 ```
 
+## Публикация на GitHub Pages
+
+В репозитории есть workflow [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml):
+он собирает веб-версию с правильным `--base-href`, гоняет `analyze` и тесты,
+затем публикует `build/web` на GitHub Pages.
+
+1. Открой **Settings → Pages** и выбери **Source: GitHub Actions**.
+2. Сделай push в `main` или запусти workflow вручную: **Actions → Deploy web
+   to GitHub Pages → Run workflow**.
+3. Через пару минут сайт будет доступен по адресу
+   `https://<username>.github.io/<repository>/`.
+
+Если репозиторий приватный, GitHub Pages на бесплатном плане недоступен:
+нужен публичный репозиторий, платный план GitHub или другой статический
+хостинг (Cloudflare Pages / Netlify), подключённый к этому же репозиторию.
+
 ## Тесты
 
 - `label_parser_test.dart` — варианты кодов, кириллица, суффиксы, исправление
