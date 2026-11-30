@@ -1,0 +1,38 @@
+{
+    "name": "Чистая этикетка",
+    "short_name": "Этикетка",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F4F6F1",
+    "theme_color": "#166534",
+    "description": "Разбор состава продуктов, поиск Е-добавок и оценка риска по открытым данным.",
+    "lang": "ru",
+    "dir": "ltr",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "categories": ["food", "health", "lifestyle"],
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

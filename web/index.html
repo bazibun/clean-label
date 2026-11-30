@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Чистая этикетка — распознайте состав продукта, найдите Е-добавки и оцените риск по открытым данным EFSA, ЕС и IARC.">
+  <meta name="theme-color" content="#166534">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Чистая этикетка">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Чистая этикетка — состав и Е-добавки</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F4F6F1;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F4F6F1 55%, #E8EEE3 100%);
+      text-align: center;
+      padding: 24px;
+    }
+
+    #splash img {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(10, 59, 33, 0.22);
+      margin-bottom: 8px;
+    }
+
+    #splash .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #15231C;
+    }
+
+    #splash .sub {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #5D6E63;
+      max-width: 280px;
+    }
+
+    #splash .spinner {
+      margin-top: 14px;
+      width: 26px;
+      height: 26px;
+      border: 3px solid #DCFCE7;
+      border-top-color: #166534;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #splash .spinner { animation-duration: 2.4s; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" role="status" aria-live="polite">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="brand">Чистая этикетка</div>
+    <div class="sub">Разбираем состав и Е-добавки по открытым данным</div>
+    <div class="spinner"></div>
+  </div>
+
+  <noscript>
+    <p style="padding: 24px; color: #15231C;">
+      Для работы приложения нужен JavaScript. Включите его и обновите страницу.
+    </p>
+  </noscript>
+
+  <script>
+    // Прячем заставку, как только Flutter отрисовал первый кадр.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (splash) splash.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
